@@ -1,0 +1,10 @@
+# Verify each URL and the portal's access rules on Day 2 before enabling.
+sources:
+  epads:
+    name: EPADS v2.0 (Federal PPRA)
+    enabled: false
+    url: ""
+  punjab_eproc:
+    name: Punjab e-Procurement
+    enabled: false
+    url: ""

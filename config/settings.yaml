@@ -1,0 +1,18 @@
+app:
+  name: Tender Watch Agent
+  timezone: Asia/Karachi
+http:
+  timeout_seconds: 30
+  max_retries: 3
+  backoff_seconds: 2.0
+  requests_per_minute: 20
+ocr:
+  min_chars_per_page: 100   # below this, a page is treated as scanned
+  mode: balanced
+llm:
+  model: ""                 # chosen on Day 5
+logging:
+  level: INFO
+  directory: logs
+  max_bytes: 5000000
+  backup_count: 5

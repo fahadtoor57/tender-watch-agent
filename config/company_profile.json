@@ -1,0 +1,7 @@
+{
+  "company_name": "Example Tech Solutions",
+  "sectors": ["IT equipment", "software development", "networking"],
+  "locations": ["Islamabad", "Rawalpindi", "Punjab"],
+  "budget_range_pkr": { "min": 500000, "max": 50000000 },
+  "past_experience": ["LAN installation for a public office", "Web portal development"]
+}

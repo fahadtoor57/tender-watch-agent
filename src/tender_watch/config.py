@@ -100,4 +100,4 @@ def get_settings() -> Settings:
 
 @lru_cache
 def get_secrets() -> Secrets:
-    return Secrets(_env_file=PROJECT_ROOT / ".env") 
+      return Secrets(_env_file=PROJECT_ROOT / ".env")

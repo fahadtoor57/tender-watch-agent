@@ -1,4 +1,5 @@
 """Normalise extracted text without damaging Urdu."""
+
 import re
 import unicodedata
 

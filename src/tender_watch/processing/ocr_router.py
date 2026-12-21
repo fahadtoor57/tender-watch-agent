@@ -1,4 +1,5 @@
 """Decide, per page, whether the text layer is usable or OCR is needed."""
+
 from dataclasses import asdict, dataclass
 from pathlib import Path
 from typing import Protocol
@@ -13,6 +14,7 @@ VERSION = "1"  # bump when routing or cleaning rules change
 
 class OCRClient(Protocol):
     """Anything with a mode and an ocr() method, including the test's fake client."""
+
     mode: str
 
     def ocr(self, pdf: bytes) -> str: ...
@@ -39,8 +41,7 @@ def needs_ocr(text: str, min_chars: int = 30) -> bool:
 
 
 class OCRRouter:
-    def __init__(self, client: OCRClient | None = None,
-                 cache_dir: Path = Path(".cache/ocr")):
+    def __init__(self, client: OCRClient | None = None, cache_dir: Path = Path(".cache/ocr")):
         self.client: OCRClient = client or DatalabClient()
         self.cache = Cache(cache_dir)
 

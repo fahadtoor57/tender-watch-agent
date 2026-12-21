@@ -1,4 +1,5 @@
 """Minimal client for Datalab's /api/v1/convert endpoint."""
+
 import os
 import time
 from typing import Any
@@ -13,8 +14,13 @@ class DatalabError(RuntimeError):
 
 
 class DatalabClient:
-    def __init__(self, api_key: str | None = None, mode: str = "balanced",
-                 timeout: float = 300, poll_interval: float = 2):
+    def __init__(
+        self,
+        api_key: str | None = None,
+        mode: str = "balanced",
+        timeout: float = 300,
+        poll_interval: float = 2,
+    ):
         self.api_key = api_key or os.getenv("DATALAB_API_KEY")
         self.mode = mode
         self.timeout = timeout
@@ -24,11 +30,15 @@ class DatalabClient:
         if not self.api_key:
             raise DatalabError("DATALAB_API_KEY is not set")
         headers = {"X-API-Key": self.api_key}
-        submitted = self._json(requests.post(
-            API_URL, headers=headers, timeout=60,
-            files={"file": ("page.pdf", pdf, "application/pdf")},
-            data={"output_format": "markdown", "mode": self.mode},
-        ))
+        submitted = self._json(
+            requests.post(
+                API_URL,
+                headers=headers,
+                timeout=60,
+                files={"file": ("page.pdf", pdf, "application/pdf")},
+                data={"output_format": "markdown", "mode": self.mode},
+            )
+        )
         check_url = submitted.get("request_check_url")
         if not check_url:
             raise DatalabError(submitted.get("error") or "No request_check_url returned")

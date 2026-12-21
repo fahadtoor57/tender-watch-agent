@@ -1,4 +1,5 @@
 """Read the text layer of a PDF, page by page."""
+
 import io
 from pathlib import Path
 

@@ -1,4 +1,5 @@
 """Disk cache keyed by file content, so a PDF is never paid for twice."""
+
 import hashlib
 import json
 import os

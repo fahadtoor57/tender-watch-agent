@@ -1,4 +1,5 @@
 """Create the three sample PDFs."""
+
 import sys
 from pathlib import Path
 

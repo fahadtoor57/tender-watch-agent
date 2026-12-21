@@ -13,6 +13,7 @@ PDFS = Path(__file__).resolve().parents[1] / "fixtures" / "pdfs"
 
 class FakeClient:
     """Stands in for Datalab, so the tests cost nothing."""
+
     mode = "fake"
 
     def __init__(self):
@@ -23,11 +24,14 @@ class FakeClient:
         return "OCR   output"
 
 
-@pytest.mark.parametrize("name, method", [
-    ("text_sample.pdf", "text"),
-    ("scanned_sample.pdf", "ocr"),
-    ("urdu_sample.pdf", "ocr"),
-])
+@pytest.mark.parametrize(
+    "name, method",
+    [
+        ("text_sample.pdf", "text"),
+        ("scanned_sample.pdf", "ocr"),
+        ("urdu_sample.pdf", "ocr"),
+    ],
+)
 def test_routing(tmp_path, name, method):
     result = OCRRouter(FakeClient(), tmp_path).process(PDFS / name)
     assert result.methods == [method]

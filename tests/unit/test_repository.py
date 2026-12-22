@@ -1,4 +1,7 @@
-from sqlalchemy import create_engine
+from collections.abc import Iterator
+
+import pytest
+from sqlalchemy import Engine, create_engine
 from sqlalchemy.orm import Session
 
 from tender_watch.models import TenderCreate
@@ -7,10 +10,17 @@ from tender_watch.storage.database import Base
 from tender_watch.storage.repository import TenderRepository
 
 
-def test_upsert_creates_then_updates() -> None:
+@pytest.fixture
+def engine() -> Iterator[Engine]:
     engine = create_engine("sqlite:///:memory:")
-    Base.metadata.create_all(engine)
+    try:
+        Base.metadata.create_all(engine)
+        yield engine
+    finally:
+        engine.dispose()  # closes the pooled SQLite connection
 
+
+def test_upsert_creates_then_updates(engine: Engine) -> None:
     with Session(engine) as session:
         repo = TenderRepository(session)
         data = TenderCreate(source="ppra", external_id="T-001", title="Supply of laptops")

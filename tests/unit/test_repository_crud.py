@@ -1,4 +1,7 @@
-from sqlalchemy import create_engine
+from collections.abc import Iterator
+
+import pytest
+from sqlalchemy import Engine, create_engine
 from sqlalchemy.orm import Session
 
 from tender_watch.models import TenderCreate
@@ -7,10 +10,17 @@ from tender_watch.storage.database import Base
 from tender_watch.storage.repository import TenderRepository
 
 
-def test_repository_crud() -> None:
+@pytest.fixture
+def engine() -> Iterator[Engine]:
     engine = create_engine("sqlite:///:memory:")
-    Base.metadata.create_all(engine)
+    try:
+        Base.metadata.create_all(engine)
+        yield engine
+    finally:
+        engine.dispose()  # runs even when the test fails
 
+
+def test_repository_crud(engine: Engine) -> None:
     with Session(engine) as session:
         repo = TenderRepository(session)
 
@@ -56,5 +66,3 @@ def test_repository_crud() -> None:
 
         # DELETE NON-EXISTING RECORD
         assert repo.delete(tender_id) is False
-
-    engine.dispose()

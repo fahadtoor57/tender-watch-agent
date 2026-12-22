@@ -1,11 +1,11 @@
 """LLM relevance score (0-100) with a one-line reason."""
-from typing import Any
 import hashlib
 import json
 import os
 import re
 from collections.abc import Callable
 from pathlib import Path
+from typing import Any
 
 import httpx
 from pydantic import BaseModel, Field

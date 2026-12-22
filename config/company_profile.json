@@ -1,7 +1,10 @@
 {
-  "company_name": "Example Tech Solutions",
-  "sectors": ["IT equipment", "software development", "networking"],
-  "locations": ["Islamabad", "Rawalpindi", "Punjab"],
-  "budget_range_pkr": { "min": 500000, "max": 50000000 },
-  "past_experience": ["LAN installation for a public office", "Web portal development"]
+  "name": "Demo Tech Solutions",
+  "sectors": ["IT", "software", "networking"],
+  "categories": ["Goods", "Consultancy", "Non-consultancy services"],
+  "locations": ["Islamabad", "Punjab"],
+  "budget_min": 500000,
+  "budget_max": 50000000,
+  "past_experience": ["Network setup for a university"],
+  "registrations": ["NTN", "GST", "EPADS"]
 }

@@ -1,6 +1,7 @@
 """Scoring workflow: rules -> LLM score -> feedback -> urgency."""
 
 import logging
+import re
 from datetime import datetime
 
 from pydantic import BaseModel
@@ -27,7 +28,8 @@ class ScoreResult(BaseModel):
 def keyword_score(tender: TenderInput, profile: CompanyProfile) -> tuple[int, str]:
     """Simple backup used only when the LLM is unavailable."""
     text = " ".join(filter(None, [tender.title, tender.sector, tender.scope])).lower()
-    hits = [s for s in profile.sectors if s.lower() in text]
+    # Match whole words only, allowing a plural "s"
+    hits = [s for s in profile.sectors if re.search(rf"\b{re.escape(s.lower())}s?\b", text)]
     if hits:
         return min(100, 50 + 15 * len(hits)), f"Matches sectors: {', '.join(hits)}"
     return 20, "No sector keyword match"

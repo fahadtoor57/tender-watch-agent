@@ -1,4 +1,5 @@
 """LLM relevance score (0-100) with a one-line reason."""
+
 import hashlib
 import json
 import os

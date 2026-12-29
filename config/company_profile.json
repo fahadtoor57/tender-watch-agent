@@ -1,10 +1,10 @@
 {
-  "name": "Demo Tech Solutions",
-  "sectors": ["IT", "software", "networking"],
-  "categories": ["Goods", "Consultancy", "Non-consultancy services"],
-  "locations": ["Islamabad", "Punjab"],
+  "name": "Example IT Solutions (demo)",
+  "sectors": ["IT", "software", "network", "computer", "server", "cybersecurity"],
+  "categories": [],
+  "locations": [],
   "budget_min": 500000,
   "budget_max": 50000000,
-  "past_experience": ["Network setup for a university"],
-  "registrations": ["NTN", "GST", "EPADS"]
+  "past_experience": ["Web application development", "Office network installation"],
+  "registrations": ["NTN", "GST", "PSEB", "EPADS"]
 }

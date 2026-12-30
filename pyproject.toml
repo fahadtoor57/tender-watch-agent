@@ -37,6 +37,9 @@ dev = [
     "reportlab",
     "arabic-reshaper",
     "python-bidi",
+    "streamlit",
+    "pandas",
+    "matplotlib",
 ]
 
 [project.scripts]
